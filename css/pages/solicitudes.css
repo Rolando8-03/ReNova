@@ -1,0 +1,58 @@
+/* ==========================================================
+   ReNova · Pedidos (solicitudes)
+   Dueño: Colaborador 5 (Solicitudes)
+   ========================================================== */
+.req-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--sp-5); }
+.rstat { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
+.rstat b { font-family: var(--f-head); font-size: 1.5rem; line-height: 1; }
+.rstat span { color: var(--muted); font-size: var(--fs-sm); }
+.rstat .fi { font-size: 1.2rem; color: var(--brand); }
+.rstat--hot .fi { color: var(--danger); }
+
+.req-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: var(--sp-5); }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); }
+.tabs button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px; border-radius: var(--r-pill); font-weight: 700; color: var(--ink-2); transition: background var(--t-fast), color var(--t-fast), box-shadow var(--t-fast); }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: var(--sh-sm); }
+.sort { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--muted); }
+.sort .select { min-height: 42px; width: auto; padding: 8px 12px; }
+
+.req-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-4); }
+.req {
+  display: grid; grid-template-columns: 72px 1fr; gap: 14px;
+  padding: 18px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med);
+}
+.req:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+.req.is-new { animation: pop 600ms var(--ease) both; border-color: var(--brand); }
+.req__img { width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; background: var(--surface-2); }
+.req__img img { width: 46px; }
+.req__main { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.req__badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.req h3 { font-size: 1.05rem; }
+.req p { color: var(--ink-2); font-size: 0.95rem; }
+.req__who { color: var(--muted); font-size: var(--fs-sm); }
+.req__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.req__offers { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); font-size: var(--fs-sm); }
+.req__offers b { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 13px; display: inline-grid; place-items: center; background: var(--brand-50); color: var(--brand-600); }
+.req__offers.is-bump b { animation: pop 500ms var(--ease); background: var(--brand); color: #fff; }
+.req__actions { display: flex; gap: 6px; }
+.req__mine { grid-column: 1 / -1; justify-self: start; padding: 2px 0; color: var(--muted); font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; }
+.req__mine:hover { color: var(--brand); }
+.req.is-resolved { background: var(--surface-2); }
+.req.is-resolved h3 { color: var(--muted); }
+.req-empty { grid-column: 1 / -1; }
+
+/* Opciones tipo chip (radio) dentro de formularios */
+.chip-radio { position: relative; }
+.chip-radio input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.chip-radio span { display: inline-flex; min-height: 40px; align-items: center; padding: 8px 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r-pill); font-weight: 600; transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast); }
+.chip-radio input:checked + span { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip-radio input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 560px) {
+  .req-list { grid-template-columns: minmax(0, 1fr); }
+  .req__actions { width: 100%; }
+  .req__actions .btn { flex: 1; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; justify-content: center; padding-inline: 8px; }
+}

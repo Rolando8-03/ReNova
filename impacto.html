@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impacto — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/impacto.css">
+</head>
+<body data-page="impacto">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="container page-hero">
+      <h1>Nuestro impacto</h1>
+      <p class="lead">El tablero registra los materiales cuya entrega se confirmó en Mi actividad.</p>
+    </section>
+
+    <section class="container dash">
+      <div class="panel you">
+        <div>
+          <h2>Datos del tablero</h2>
+          <p class="small muted" id="data-note" aria-live="polite">Entregas confirmadas en este navegador.</p>
+        </div>
+        <label class="small"><input id="show-demo" type="checkbox"> Ver datos de demostración</label>
+      </div>
+      <article class="panel goal" data-reveal>
+        <div class="goal__top">
+          <div><p class="muted">Materiales con segunda vida</p><p class="goal__n"><span data-count="0" id="g-total">0</span> <small id="g-of">de 250</small></p></div>
+          <span class="pill"><span data-icon="trophy"></span> Meta del piloto</span>
+        </div>
+        <div class="goal__bar" aria-hidden="true"><span id="g-bar" data-grow></span></div>
+        <p class="muted small" id="g-left"></p>
+      </article>
+
+      <div class="kpis" id="kpis" data-stagger></div>
+
+      <article class="panel chart" data-reveal>
+        <h2>¿Cómo se movieron?</h2>
+        <div class="hbars" id="by-mod"></div>
+      </article>
+
+      <article class="panel chart" data-reveal>
+        <h2>Últimos 6 meses</h2>
+        <div class="cols" id="by-month" role="img"></div>
+        <div class="legend"><span><i style="background:var(--don)"></i>Donación</span><span><i style="background:var(--int)"></i>Intercambio</span><span><i style="background:var(--ven)"></i>Venta</span></div>
+      </article>
+
+      <article class="panel chart" data-reveal>
+        <h2>Por categoría</h2>
+        <div class="hbars" id="by-cat"></div>
+      </article>
+
+      <article class="panel chart" data-reveal>
+        <h2>Actividad reciente</h2>
+        <ol class="feed" id="feed" role="list"></ol>
+      </article>
+
+      <article class="panel you" data-reveal>
+        <div>
+          <h2>Cómo se calculan las cifras</h2>
+          <p class="small muted">Cada entrega confirmada suma una unidad. El peso, el CO₂ y el ahorro se estiman con valores ilustrativos por categoría y modalidad.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/impacto.js"></script>
+</body>
+</html>

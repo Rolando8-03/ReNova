@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar un material — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/publicar.css">
+</head>
+<body data-page="publicar">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="container page-hero">
+      <h1>Publicar un material</h1>
+      <p class="lead">Son 3 pasos cortos. A la derecha vas viendo cómo va a quedar tu publicación.</p>
+    </section>
+
+    <section class="container publish">
+      <form class="panel wizard" id="wizard" novalidate>
+        <ol class="progress" role="list" aria-label="Pasos">
+          <li class="is-current" data-p="1"><span>1</span><b>¿Qué es?</b></li>
+          <li data-p="2"><span>2</span><b>¿Cómo está?</b></li>
+          <li data-p="3"><span>3</span><b>¿Cómo lo ofrecés?</b></li>
+        </ol>
+
+        <!-- Paso 1 -->
+        <fieldset class="wstep is-active" data-step="1">
+          <legend class="wstep__title">Paso 1 de 3 · ¿Qué vas a publicar?</legend>
+          <div class="field">
+            <label class="field__label" for="titulo">Nombre del material <small id="titulo-count">0/80</small></label>
+            <input class="input" id="titulo" maxlength="80" placeholder="Ej. Libro de Física Universitaria, volumen 1">
+            <span class="field__help">Incluí autor, edición o modelo si lo sabés.</span>
+            <span class="field__error"><span data-icon="exclamation"></span> Escribí el nombre (al menos 4 letras).</span>
+          </div>
+          <div class="field" role="radiogroup" aria-labelledby="cat-l">
+            <span class="field__label" id="cat-l">¿De qué tipo es?</span>
+            <div class="options options--6" id="cat-opts"></div>
+            <span class="field__error"><span data-icon="exclamation"></span> Elegí un tipo de material.</span>
+          </div>
+        </fieldset>
+
+        <!-- Paso 2 -->
+        <fieldset class="wstep" data-step="2">
+          <legend class="wstep__title">Paso 2 de 3 · ¿En qué estado está?</legend>
+          <div class="field" role="radiogroup" aria-labelledby="est-l">
+            <span class="field__label" id="est-l">Estado</span>
+            <div class="options options--4" id="estado-opts"></div>
+            <span class="field__error"><span data-icon="exclamation"></span> Elegí el estado.</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="descripcion">Contá cómo está <small id="desc-count">0/400</small></label>
+            <textarea class="textarea" id="descripcion" maxlength="400" placeholder="Ej. Tiene notas a lápiz en el capítulo 3. Las páginas están completas."></textarea>
+            <span class="field__help">Mencioná si tiene rayones, notas o algo que falte.</span>
+            <span class="field__error"><span data-icon="exclamation"></span> Escribí al menos una frase (15 letras).</span>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fotos">Fotos <small>Al menos 1 · hasta 4</small></label>
+            <label class="drop" id="drop">
+              <input type="file" id="fotos" accept="image/*" multiple class="sr-only">
+              <span class="drop__ico" data-icon="camera"></span>
+              <span><strong>Tocá para agregar fotos</strong><br><small class="muted">o arrastralas aquí</small></span>
+            </label>
+            <div class="thumbs" id="thumbs"></div>
+            <span class="field__error"><span data-icon="exclamation"></span> Agregá al menos una foto del material.</span>
+          </div>
+        </fieldset>
+
+        <!-- Paso 3 -->
+        <fieldset class="wstep" data-step="3">
+          <legend class="wstep__title">Paso 3 de 3 · ¿Cómo lo querés ofrecer?</legend>
+          <div class="field" role="radiogroup" aria-labelledby="mod-l">
+            <span class="field__label" id="mod-l">Elegí una opción</span>
+            <div class="options options--3" id="mod-opts"></div>
+            <span class="field__error"><span data-icon="exclamation"></span> Elegí cómo lo vas a ofrecer.</span>
+          </div>
+          <div class="field cond" id="precio-f">
+            <label class="field__label" for="precio">Precio en córdobas <small id="precio-hint"></small></label>
+            <input class="input" id="precio" type="number" min="1" step="10" inputmode="numeric" placeholder="Ej. 350">
+            <span class="field__error"><span data-icon="exclamation"></span> Escribí un precio mayor a 0.</span>
+          </div>
+          <div class="field cond" id="busca-f">
+            <label class="field__label" for="busca">¿Qué te gustaría recibir a cambio?</label>
+            <input class="input" id="busca" placeholder="Ej. una calculadora científica">
+            <span class="field__error"><span data-icon="exclamation"></span> Contá qué te gustaría recibir.</span>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="field__label" for="autor">Tu nombre</label>
+              <input class="input" id="autor" autocomplete="name" placeholder="Ej. Andrea López">
+              <span class="field__error"><span data-icon="exclamation"></span> Escribí tu nombre.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="carrera">Tu carrera</label>
+              <input class="input" id="carrera" list="carreras" placeholder="Ej. Ing. de Sistemas">
+              <datalist id="carreras"><option>Ing. de Sistemas</option><option>Ing. Industrial</option><option>Ing. Civil</option><option>Arquitectura</option><option>Medicina</option><option>Derecho</option><option>Administración</option><option>Psicología</option><option>Diseño Gráfico</option><option>Economía</option></datalist>
+              <span class="field__error"><span data-icon="exclamation"></span> Escribí tu carrera.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Listo -->
+        <div class="wstep wdone" data-step="done" tabindex="-1">
+          <span class="wdone__ico" data-icon="check"></span>
+          <h2>¡Listo, ya está publicado!</h2>
+          <p class="lead">Ya podés ver el material en Buscar y gestionar sus reservas desde Mi actividad.</p>
+          <div class="chips">
+            <a class="btn" id="see-it" href="explorar.html">Ver mi publicación</a>
+            <a class="btn btn--light" href="actividad.html">Mi actividad</a>
+            <button class="btn btn--light" type="button" id="again">Publicar otro material</button>
+          </div>
+        </div>
+
+        <div class="wnav">
+          <button class="btn btn--ghost" type="button" id="back"><span data-icon="angle-left"></span> Atrás</button>
+          <button class="btn" type="button" id="next">Siguiente <span data-icon="angle-right"></span></button>
+        </div>
+      </form>
+
+      <aside class="preview" aria-label="Vista previa">
+        <p class="preview__label"><span data-icon="eye"></span> Así se va a ver</p>
+        <div id="preview"></div>
+        <p class="note" id="tip"></p>
+      </aside>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/publicar.js"></script>
+</body>
+</html>

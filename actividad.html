@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi actividad — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/actividad.css">
+</head>
+<body data-page="actividad">
+  <div data-component="header"></div>
+
+
+  <main id="main">
+    <section class="container page-hero">
+      <h1>Mi actividad</h1>
+      <p class="lead">Revisá tus publicaciones, respondé a las ofertas y confirmá las entregas.</p>
+      <div class="panel activity-demo">
+        <div>
+          <strong>Perfiles de demostración</strong>
+          <p class="muted small">Alterná entre dos participantes para probar el recorrido. Los datos quedan en este navegador.</p>
+        </div>
+        <label for="activity-profile">Perfil activo
+          <select class="select" id="activity-profile">
+            <option value="perfil-1">Participante 1</option>
+            <option value="perfil-2">Participante 2</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <div class="container activity-sections">
+      <section aria-labelledby="act-materiales">
+        <div class="section-head">
+          <h2 id="act-materiales">Mis publicaciones</h2>
+          <a class="btn btn--light btn--sm" href="publicar.html">Publicar material</a>
+        </div>
+        <div id="my-materials" class="activity-list"></div>
+      </section>
+      <section aria-labelledby="act-pedidos">
+        <div class="section-head">
+          <h2 id="act-pedidos">Mis pedidos</h2>
+          <a class="btn btn--light btn--sm" href="solicitudes.html">Ver pedidos</a>
+        </div>
+        <div id="my-requests" class="activity-list"></div>
+      </section>
+      <section aria-labelledby="act-ofertas">
+        <div class="section-head"><h2 id="act-ofertas">Mis reservas y ofertas enviadas</h2></div>
+        <div id="my-outgoing" class="activity-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/actividad.js"></script>
+</body>
+</html>

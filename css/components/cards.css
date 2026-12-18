@@ -1,0 +1,83 @@
+/* ==========================================================
+   ReNova · Tarjetas, insignias de modalidad, chips y categorías
+   Dueño: Colaborador 3 (Explorar)
+   ========================================================== */
+
+/* Insignia de modalidad: color + icono + texto */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: var(--r-pill);
+  font-size: 0.8rem; font-weight: 700; line-height: 1.4;
+  background: var(--surface-2); color: var(--ink-2);
+}
+.badge--donacion { background: var(--don-50); color: var(--don); }
+.badge--intercambio { background: var(--int-50); color: var(--int); }
+.badge--venta { background: var(--ven-50); color: var(--ven); }
+.badge--urgente { background: var(--danger-50); color: var(--danger); }
+.badge--ok { background: var(--brand); color: #fff; }
+
+/* Chips de filtro */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 8px 14px;
+  border: 1.5px solid var(--line-strong); border-radius: var(--r-pill);
+  background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: 0.92rem;
+  transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.chip:hover { border-color: var(--brand); color: var(--brand-600); }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.chip--remove .fi { font-size: 0.8em; }
+
+/* Tarjeta de material */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-5); }
+.item-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), border-color var(--t-med);
+}
+.item-card:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); border-color: var(--line-strong); }
+.item-card__media {
+  position: relative; aspect-ratio: 16 / 10;
+  display: grid; place-items: center;
+  background: var(--surface-2);
+}
+.item-card[data-modalidad="donacion"] .item-card__media { background: var(--don-50); }
+.item-card[data-modalidad="intercambio"] .item-card__media { background: var(--int-50); }
+.item-card[data-modalidad="venta"] .item-card__media { background: var(--ven-50); }
+.item-card__media img.cat { width: 34%; transition: transform var(--t-slow) var(--ease); }
+.item-card__media img.photo { width: 100%; height: 100%; object-fit: cover; }
+.item-card:hover .item-card__media img.cat { transform: scale(1.08) rotate(-3deg); }
+.item-card__media .badge { position: absolute; top: 12px; left: 12px; box-shadow: var(--sh-sm); }
+.item-card__status { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(21, 32, 27, 0.55); color: #fff; font-weight: 800; letter-spacing: 0.04em; }
+.item-card__body { display: grid; gap: 6px; padding: 14px 16px 16px; flex: 1; align-content: start; }
+.item-card__title { font-size: 1.05rem; }
+.item-card__meta { font-size: var(--fs-sm); color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.item-card__price { font-family: var(--f-head); font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.item-card__foot { padding: 0 16px 16px; }
+.item-card.is-reserved { opacity: 0.8; }
+
+/* Mosaico de categoría (con imagen de Flaticon) */
+.cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--sp-4); }
+.cat-tile {
+  display: grid; justify-items: center; gap: 10px;
+  padding: 18px 10px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  text-decoration: none; color: var(--ink); font-weight: 700; text-align: center;
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med), border-color var(--t-med);
+}
+.cat-tile img { width: 64px; height: 64px; transition: transform var(--t-slow) var(--ease); }
+.cat-tile small { color: var(--muted); font-weight: 600; }
+.cat-tile:hover { transform: translateY(-4px); box-shadow: var(--sh-md); border-color: var(--brand); }
+.cat-tile:hover img { transform: scale(1.1); }
+@media (max-width: 900px) { .cat-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Estado vacío */
+.empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: var(--sp-7) var(--sp-4); border: 2px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--surface); }
+.empty img { width: 80px; opacity: 0.9; }
+.empty p { color: var(--muted); max-width: 40ch; }

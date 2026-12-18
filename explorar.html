@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar materiales — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/explorar.css">
+</head>
+<body data-page="explorar">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="container page-hero">
+      <h1>Buscar materiales</h1>
+      <p class="lead">Elegí lo que necesitás y tocá <strong>“Ver detalles”</strong> para pedirlo.</p>
+      <form class="search-bar" id="search-form" role="search">
+        <label class="sr-only" for="q">Buscar por nombre</label>
+        <span data-icon="search"></span>
+        <input type="search" id="q" placeholder="Escribí lo que buscás. Ej: Stewart, Casio, mochila" autocomplete="off">
+        <button class="btn btn--ghost btn--sm" type="button" id="q-clear" hidden aria-label="Borrar búsqueda"><span data-icon="cross-small"></span></button>
+      </form>
+    </section>
+
+    <section class="container browse">
+      <aside class="filters" aria-label="Filtros">
+        <details class="filters__box" id="filters-box" open>
+          <summary><span data-icon="filter"></span> Filtros <span class="filters__count" id="filters-count"></span><span class="filters__chev" data-icon="angle-small-down"></span></summary>
+          <div class="filters__body">
+            <fieldset class="fgroup">
+              <legend>¿Cómo lo querés conseguir?</legend>
+              <div class="flist" id="f-mod"></div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Categoría</legend>
+              <div class="flist" id="f-cat"></div>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Estado mínimo</legend>
+              <div class="flist" id="f-estado"></div>
+            </fieldset>
+            <button class="btn btn--light btn--block btn--sm" type="button" id="clear-all"><span data-icon="refresh"></span> Quitar todos los filtros</button>
+          </div>
+        </details>
+      </aside>
+
+      <div class="results">
+        <div class="results__bar">
+          <p id="count" role="status" aria-live="polite"></p>
+          <label class="sort"><span>Ordenar:</span>
+            <select id="orden" class="select">
+              <option value="recientes">Más recientes</option>
+              <option value="precio">Menor precio</option>
+              <option value="estado">Mejor estado</option>
+            </select>
+          </label>
+        </div>
+        <div class="chips active-filters" id="active"></div>
+        <div class="grid-cards" id="results"></div>
+        <div class="empty" id="empty" hidden>
+          <img data-cat-img="otros" class="cat" alt="">
+          <h3>No encontramos nada con esos filtros</h3>
+          <p>Probá quitando algún filtro. Si nadie lo tiene todavía, dejá un pedido y te avisan cuando aparezca.</p>
+          <div class="chips">
+            <button class="btn btn--light" type="button" data-clear>Quitar filtros</button>
+            <a class="btn" href="solicitudes.html"><span data-icon="megaphone"></span> Hacer un pedido</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detalle del material -->
+  <div class="modal" id="detail" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close modal__close--float" type="button" data-close aria-label="Cerrar"><span data-icon="cross"></span></button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/explorar.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* ==========================================================
+   ReNova · Publicar (asistente de 3 pasos + vista previa)
+   Dueño: Colaborador 4 (Publicar + datos)
+   ========================================================== */
+.publish { display: grid; grid-template-columns: 1fr 320px; gap: var(--sp-6); align-items: start; }
+.wizard { padding: clamp(18px, 3vw, 32px); display: grid; gap: var(--sp-5); }
+
+/* Indicador de pasos */
+.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; padding: 0; }
+.progress li { display: grid; gap: 8px; color: var(--muted); font-size: var(--fs-sm); }
+.progress li::before { content: ""; height: 6px; border-radius: 3px; background: var(--line); transition: background var(--t-slow) var(--ease); }
+.progress li span { display: none; }
+.progress li b { font-weight: 700; }
+.progress li.is-current, .progress li.is-done { color: var(--ink); }
+.progress li.is-current::before, .progress li.is-done::before { background: var(--brand); }
+
+.wstep { border: 0; padding: 0; margin: 0; min-width: 0; display: none; gap: var(--sp-5); }
+.wstep.is-active { display: grid; animation: fade-up 420ms var(--ease) both; }
+.wstep__title { font-family: var(--f-head); font-size: var(--fs-lg); font-weight: 700; margin-bottom: var(--sp-2); padding: 0; }
+.cond { display: none; }
+.cond.is-visible { display: grid; animation: fade-up 350ms var(--ease) both; }
+
+/* Fotos */
+.drop { display: flex; align-items: center; gap: 14px; padding: 16px; border: 2px dashed var(--line-strong); border-radius: var(--r-md); cursor: pointer; background: var(--surface-2); transition: border-color var(--t-fast), background var(--t-fast); }
+.drop:hover, .drop.is-over { border-color: var(--brand); background: var(--brand-50); }
+.drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.drop__ico { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--surface); color: var(--brand); font-size: 1.3rem; }
+.thumbs { display: flex; gap: 10px; flex-wrap: wrap; }
+.thumb { position: relative; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); animation: pop 360ms var(--ease) both; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb button { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(21, 32, 27, 0.8); color: #fff; font-size: 0.7rem; }
+
+.wnav { display: flex; justify-content: space-between; gap: 12px; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.wizard.is-finished .wnav, .wizard.is-finished .progress { display: none; }
+
+.wdone { justify-items: center; text-align: center; padding-block: var(--sp-6); }
+.wdone.is-active { display: grid; }
+.wdone__ico { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 2rem; animation: pop 600ms var(--ease) both, pulse 1.4s 600ms 2; }
+.wdone .chips { justify-content: center; }
+
+/* Vista previa */
+.preview { position: sticky; top: calc(var(--header-h) + 16px); display: grid; gap: var(--sp-4); }
+.preview__label { font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.preview .item-card { pointer-events: none; }
+.preview .item-card.is-bump { animation: pop 380ms var(--ease); }
+
+@media (max-width: 960px) {
+  .publish { grid-template-columns: 1fr; }
+  .preview { position: static; order: 2; max-width: 360px; }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReNova — Dale una segunda vida a tus materiales de estudio</title>
+  <meta name="description" content="Doná, intercambiá o vendé materiales académicos que ya no usás. Plataforma estudiantil de reutilización y educación ambiental.">
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body data-page="inicio">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <!-- 1. Portada: qué es y buscador -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="pill" data-reveal><span data-icon="graduation-cap"></span> Para estudiantes de la UAM</span>
+          <h1 data-reveal style="--i:1">Dale una <span class="mark">segunda vida</span> a tus materiales de estudio</h1>
+          <p class="lead" data-reveal style="--i:2">Encontrá libros, cuadernos, calculadoras y mochilas que otros estudiantes ya no usan. Gratis, para intercambiar o a buen precio.</p>
+
+          <form class="search-big" id="home-search" role="search" data-reveal style="--i:3">
+            <label class="sr-only" for="home-q">¿Qué estás buscando?</label>
+            <span data-icon="search"></span>
+            <input id="home-q" type="search" placeholder="¿Qué estás buscando? Ej: calculadora" autocomplete="off">
+            <button class="btn" type="submit">Buscar</button>
+          </form>
+          <div class="hero__popular" data-reveal style="--i:4">
+            <span class="muted small">Lo más buscado:</span>
+            <button class="chip" type="button" data-q="Calculadora">Calculadora</button>
+            <button class="chip" type="button" data-q="Cálculo">Libro de Cálculo</button>
+            <button class="chip" type="button" data-q="Mochila">Mochila</button>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__circle"></div>
+          <img data-cat-img="libros" class="float f1">
+          <img data-cat-img="calculadoras" class="float f2">
+          <img data-cat-img="mochilas" class="float f3">
+          <img data-cat-img="cuadernos" class="float f4">
+          <img data-cat-img="utiles" class="float f5">
+          <div class="hero__stat" id="hero-stat"><span class="hero__stat-ico" data-icon="recycle"></span><div><b data-count="0" id="hero-total">0</b><small>materiales ya tuvieron<br>una segunda vida</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Los tres caminos -->
+    <section class="section--tight">
+      <div class="container">
+        <h2 class="center" data-reveal>¿Qué querés hacer hoy?</h2>
+        <div class="paths" data-stagger>
+          <a class="path path--find" href="explorar.html" data-reveal>
+            <span class="path__ico" data-icon="search"></span>
+            <h3>Busco un material</h3>
+            <p>Mirá lo que otros estudiantes ofrecen y pedilo en un clic.</p>
+            <span class="link">Ver materiales <span data-icon="arrow-right"></span></span>
+          </a>
+          <a class="path path--give" href="publicar.html" data-reveal>
+            <span class="path__ico" data-icon="hand-holding-heart"></span>
+            <h3>Quiero dar, cambiar o vender algo</h3>
+            <p>Publicalo en 3 pasos, con fotos. Toma menos de 2 minutos.</p>
+            <span class="link">Publicar material <span data-icon="arrow-right"></span></span>
+          </a>
+          <a class="path path--ask" href="solicitudes.html" data-reveal>
+            <span class="path__ico" data-icon="megaphone"></span>
+            <h3>Necesito algo y no lo encuentro</h3>
+            <p>Dejá un pedido y te avisamos cuando alguien lo tenga.</p>
+            <span class="link">Hacer un pedido <span data-icon="arrow-right"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Categorías -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><h2>Buscá por categoría</h2><p class="muted">Tocá una categoría para ver lo disponible.</p></div>
+        </div>
+        <div class="cat-grid" id="home-cats" data-stagger></div>
+      </div>
+    </section>
+
+    <!-- 4. Recién publicados -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><h2>Recién publicados</h2><p class="muted">Materiales disponibles para explorar.</p></div>
+          <a class="link" href="explorar.html">Ver todos <span data-icon="arrow-right"></span></a>
+        </div>
+        <div class="grid-cards" id="latest"></div>
+      </div>
+    </section>
+
+    <!-- 5. Cómo funciona -->
+    <section class="section how">
+      <div class="container">
+        <div class="section-head" data-reveal><div><h2>Así de fácil funciona</h2><p class="muted">Probá el recorrido de una entrega en el campus. La actividad de esta versión se guarda en tu navegador.</p></div></div>
+        <ol class="steps" data-stagger>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="camera"></span></div><h3>Publicá o buscá</h3><p>Subí una foto de lo que ya no usás, o buscá lo que necesitás.</p></li>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="comment-alt"></span></div><h3>Pedilo o respondé</h3><p>Tocá “Lo quiero” y dejá un mensaje. Revisá las reservas y ofertas desde Mi actividad.</p></li>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="hand-holding-box"></span></div><h3>Entregá en el campus</h3><p>Anotá dónde se entregará el material. Confirmá la entrega para sumarla a Impacto.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Impacto -->
+    <section class="section--tight">
+      <div class="container">
+        <div class="impact" data-reveal>
+          <div class="impact__text">
+            <h2>Lo que logramos juntos</h2>
+            <p>Cada material que pasa de mano es algo que no se tiró y que otra persona no tuvo que comprar.</p>
+            <a class="btn btn--accent" href="impacto.html">Ver el impacto completo <span data-icon="arrow-right"></span></a>
+          </div>
+          <div class="impact__stats" id="home-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Aprende -->
+    <section class="section--tight">
+      <div class="container">
+        <a class="learn-banner" href="aprende.html" data-reveal>
+          <span class="learn-banner__ico" data-icon="leaf"></span>
+          <div><h3>Antes de reciclar, reutilizá</h3><p>Consejos simples para cuidar tus materiales, un quiz de 5 preguntas y una calculadora de lo que podés ahorrar.</p></div>
+          <span class="btn btn--light">Ir a Aprende <span data-icon="arrow-right"></span></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

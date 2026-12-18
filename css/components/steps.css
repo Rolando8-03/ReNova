@@ -1,0 +1,17 @@
+/* ==========================================================
+   ReNova · Pasos numerados (Inicio: "Cómo funciona" · Aprende: ciclo de vida)
+   Dueño: Colaborador 6 (Aprende)
+   ========================================================== */
+.steps { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: var(--sp-5); counter-reset: paso; list-style: none; padding: 0; position: relative; }
+.step { position: relative; display: grid; gap: 10px; align-content: start; padding: var(--sp-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.step__top { display: flex; align-items: center; gap: 12px; }
+.step__n { counter-increment: paso; width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 800; font-family: var(--f-head); }
+.step__n::before { content: counter(paso); }
+.step__ico { margin-left: auto; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand); font-size: 1.3rem; }
+.step p { color: var(--ink-2); }
+/* Conector entre pasos */
+.step:not(:last-child)::after { content: ""; position: absolute; top: 42px; right: calc(-1 * var(--sp-5)); width: var(--sp-5); height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 10px); }
+@media (max-width: 860px) {
+  .steps { grid-template-columns: 1fr; }
+  .step:not(:last-child)::after { top: auto; bottom: calc(-1 * var(--sp-5)); right: auto; left: 40px; width: 2px; height: var(--sp-5); background: repeating-linear-gradient(180deg, var(--line-strong) 0 6px, transparent 6px 10px); }
+}

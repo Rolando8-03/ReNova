@@ -1,0 +1,24 @@
+.activity-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+.activity-demo label { display: grid; gap: var(--sp-1); font-weight: 600; }
+.activity-sections { display: grid; gap: var(--sp-8); padding-block-end: var(--sp-8); }
+.activity-list { display: grid; gap: var(--sp-3); }
+.activity-item { display: grid; gap: var(--sp-3); padding: var(--sp-4); scroll-margin-top: 90px; }
+.activity-item__head { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); }
+.activity-item h3 { margin: 0; }
+.activity-item form { display: grid; gap: var(--sp-3); }
+.activity-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.activity-actions .btn { white-space: normal; }
+.activity-matches, .activity-offers { display: grid; gap: var(--sp-2); padding-inline-start: 1.1rem; }
+.activity-matches a { text-decoration: underline; }
+.activity-offers li p { margin-bottom: var(--sp-2); overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .activity-item__head { flex-wrap: wrap; }
+}

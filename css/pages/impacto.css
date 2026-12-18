@@ -1,0 +1,63 @@
+/* ==========================================================
+   ReNova · Impacto
+   Dueño: Colaborador 2 (Inicio + Impacto)
+   ========================================================== */
+.dash { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-5); }
+.dash > .goal, .dash > .kpis, .dash > .you { grid-column: 1 / -1; }
+.panel h2 { font-size: var(--fs-lg); margin-bottom: var(--sp-4); }
+.chart { padding: var(--sp-5); }
+
+.goal { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.goal__top { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; }
+.goal__n { font-family: var(--f-head); font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 800; line-height: 1; }
+.goal__n small { font-size: 0.35em; color: var(--muted); font-weight: 700; }
+.goal__bar { height: 16px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.goal__bar span { display: block; height: 100%; width: var(--w, 0%); border-radius: 8px; background: linear-gradient(90deg, var(--brand), #3FA36F); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); }
+.kpi { padding: var(--sp-5); display: grid; gap: 4px; }
+.kpi__ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand); font-size: 1.25rem; margin-bottom: 6px; }
+.kpi b { font-family: var(--f-head); font-size: 2rem; line-height: 1.05; }
+.kpi span { color: var(--muted); font-size: var(--fs-sm); }
+
+.hbars { display: grid; gap: 14px; }
+.hbar { display: grid; grid-template-columns: 150px 1fr 44px; gap: 12px; align-items: center; font-weight: 600; }
+.hbar__label { display: flex; align-items: center; gap: 8px; }
+.hbar__label img { width: 28px; height: 28px; }
+.hbar__label .fi { color: var(--c); }
+.hbar__track { height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; }
+.hbar__fill { display: block; height: 100%; width: var(--w); border-radius: 7px; background: var(--c, var(--brand)); }
+.hbar b { text-align: right; font-family: var(--f-head); }
+
+.cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: end; height: 220px; }
+.col { display: grid; grid-template-rows: auto 1fr auto; height: 100%; gap: 6px; text-align: center; }
+.col b { font-family: var(--f-head); }
+.col__stack { align-self: end; height: var(--h); display: flex; flex-direction: column-reverse; border-radius: 8px 8px 4px 4px; overflow: hidden; }
+.col__stack span { display: block; }
+.col small { color: var(--muted); font-weight: 600; text-transform: capitalize; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: var(--fs-sm); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; }
+
+.feed { display: grid; padding: 0; list-style: none; }
+.feed li { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); animation: fade-up 400ms var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+.feed li:last-child { border-bottom: 0; }
+.feed__img { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); }
+.feed__img img { width: 30px; }
+.feed__t { font-weight: 700; line-height: 1.3; }
+.feed__t small { display: block; color: var(--muted); font-weight: 500; }
+.feed__when { color: var(--muted); font-size: var(--fs-sm); }
+.feed li.is-yours .feed__t::after { content: "Vos"; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent); font-size: 0.7rem; font-weight: 800; vertical-align: middle; }
+
+.you { display: grid; grid-template-columns: auto auto 1fr auto; gap: var(--sp-4); align-items: center; padding: var(--sp-5); }
+.you h2 { margin: 0; }
+.you b { font-family: var(--f-head); font-size: 1.4rem; }
+.you__ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-50); color: var(--ink); font-size: 1.4rem; }
+
+@media (max-width: 960px) {
+  .dash { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .you { grid-template-columns: auto 1fr; }
+  .you__note, .you .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .hbar { grid-template-columns: 110px 1fr 36px; } }

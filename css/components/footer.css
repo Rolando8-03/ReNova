@@ -1,0 +1,16 @@
+/* ==========================================================
+   ReNova · Pie de página (incluye créditos de Flaticon)
+   Dueño: Colaborador 1 (Fundaciones)
+   ========================================================== */
+.site-footer { margin-top: var(--sp-8); background: var(--ink); color: #DCE3DE; padding-block: var(--sp-7) var(--sp-5); }
+.site-footer a { color: #fff; }
+.site-footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-6); }
+.site-footer .logo { color: #fff; }
+.site-footer .logo span b { color: #7FD3A6; }
+.site-footer p { margin-top: var(--sp-3); max-width: 38ch; color: #B9C4BE; }
+.site-footer h4 { font-family: var(--f-body); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.08em; color: #8FA197; margin-bottom: var(--sp-3); }
+.site-footer ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.site-footer ul a { text-decoration: none; opacity: 0.9; }
+.site-footer ul a:hover { opacity: 1; text-decoration: underline; }
+.site-footer__credits { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); color: #9DADA4; }
+@media (max-width: 760px) { .site-footer__grid { grid-template-columns: 1fr; } }

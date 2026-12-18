@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/solicitudes.css">
+</head>
+<body data-page="solicitudes">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="container page-hero">
+      <div class="page-hero__row">
+        <div>
+          <h1>Pedidos de materiales</h1>
+          <p class="lead">Aquí los estudiantes piden lo que necesitan. Si tenés algo de esta lista, tocá <strong>“Yo lo tengo”</strong>. Revisá tus ofertas en <a href="actividad.html">Mi actividad</a>.</p>
+        </div>
+        <button class="btn btn--lg" type="button" data-open-modal="new-req"><span data-icon="plus"></span> Pedir un material</button>
+      </div>
+      <div class="req-stats" id="req-stats" data-stagger></div>
+    </section>
+
+    <section class="container">
+      <div class="req-toolbar">
+        <div class="tabs" role="tablist" aria-label="Mostrar pedidos" id="tabs">
+          <button role="tab" type="button" aria-selected="true" data-f="abiertas">Sin resolver</button>
+          <button role="tab" type="button" aria-selected="false" data-f="urgentes"><span data-icon="flame"></span> Urgentes</button>
+          <button role="tab" type="button" aria-selected="false" data-f="resueltas"><span data-icon="check"></span> Resueltos</button>
+        </div>
+        <label class="sort"><span>Categoría:</span>
+          <select class="select" id="req-cat"><option value="todas">Todas</option></select>
+        </label>
+      </div>
+      <div class="req-list" id="req-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Nuevo pedido -->
+  <div class="modal modal--sm" id="new-req" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="nr-title">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <div class="modal__head"><h2 id="nr-title">Pedir un material</h2><button class="modal__close" type="button" data-close aria-label="Cerrar"><span data-icon="cross"></span></button></div>
+      <form class="modal__body form" id="req-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="r-titulo">¿Qué necesitás?</label>
+          <input class="input" id="r-titulo" maxlength="70" placeholder="Ej. el libro de Estadística de Triola">
+          <span class="field__error"><span data-icon="exclamation"></span> Contanos qué necesitás.</span>
+        </div>
+        <div class="row-2">
+          <div class="field"><label class="field__label" for="r-cat">Tipo de material</label><select class="select" id="r-cat"></select></div>
+          <div class="field"><label class="field__label" for="r-urg">¿Para cuándo?</label>
+            <select class="select" id="r-urg"><option value="baja">Sin prisa</option><option value="media" selected>Este mes</option><option value="alta">Lo antes posible</option></select></div>
+        </div>
+        <div class="field">
+          <span class="field__label">¿Cómo te gustaría conseguirlo?</span>
+          <div class="chips" role="radiogroup" id="r-mod">
+            <label class="chip-radio"><input type="radio" name="r-mod" value="cualquiera" checked><span>Me da igual</span></label>
+            <label class="chip-radio"><input type="radio" name="r-mod" value="donacion"><span>Regalado</span></label>
+            <label class="chip-radio"><input type="radio" name="r-mod" value="intercambio"><span>Intercambio</span></label>
+            <label class="chip-radio"><input type="radio" name="r-mod" value="venta"><span>Comprarlo</span></label>
+          </div>
+        </div>
+        <div class="field"><label class="field__label" for="r-det">Detalles <small>opcional</small></label><textarea class="textarea" id="r-det" rows="2" maxlength="200" placeholder="Edición, materia, presupuesto…"></textarea></div>
+        <div class="row-2">
+          <div class="field"><label class="field__label" for="r-autor">Tu nombre</label><input class="input" id="r-autor" autocomplete="name"><span class="field__error"><span data-icon="exclamation"></span> Escribí tu nombre.</span></div>
+          <div class="field"><label class="field__label" for="r-carrera">Tu carrera</label><input class="input" id="r-carrera"><span class="field__error"><span data-icon="exclamation"></span> Escribí tu carrera.</span></div>
+        </div>
+        <button class="btn btn--lg btn--block" type="submit"><span data-icon="megaphone"></span> Publicar mi pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ofrecer -->
+  <div class="modal modal--sm" id="offer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="of-title">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <div class="modal__head"><h2 id="of-title">Yo lo tengo</h2><button class="modal__close" type="button" data-close aria-label="Cerrar"><span data-icon="cross"></span></button></div>
+      <form class="modal__body form" id="offer-form" novalidate>
+        <p class="note"><span data-icon="megaphone"></span><span id="of-what"></span></p>
+        <div class="field" id="o-linked" hidden>
+          <p class="note" id="o-linked-name"></p>
+        </div>
+        <div class="field"><label class="field__label" for="o-mod">Modalidad de la oferta</label>
+          <select class="select" id="o-mod"><option value="">Elegí una modalidad</option><option value="donacion">Donación</option><option value="intercambio">Intercambio</option><option value="venta">Venta</option></select>
+          <span class="field__error">Elegí cómo lo ofrecés.</span>
+        </div>
+        <div class="field"><label class="field__label" for="o-name">Tu nombre</label><input class="input" id="o-name" autocomplete="name"><span class="field__error"><span data-icon="exclamation"></span> Escribí tu nombre.</span></div>
+        <div class="field"><label class="field__label" for="o-msg">¿Qué le podés ofrecer?</label><textarea class="textarea" id="o-msg" rows="3" placeholder="Ej. Tengo la 10.ª edición, con algunas notas."></textarea><span class="field__error"><span data-icon="exclamation"></span> Contale brevemente qué tenés.</span></div>
+        <button class="btn btn--lg btn--block" type="submit"><span data-icon="paper-plane"></span> Enviar mi oferta</button>
+      </form>
+    </div>
+  </div>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/solicitudes.js"></script>
+</body>
+</html>

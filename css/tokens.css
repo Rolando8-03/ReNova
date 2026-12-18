@@ -1,0 +1,68 @@
+/* ==========================================================
+   ReNova · Tokens de diseño
+   Dueño: Colaborador 1 (Fundaciones)
+   Principio: claro antes que llamativo. Un color por modalidad,
+   siempre acompañado de texto e icono (nunca solo color).
+   ========================================================== */
+:root {
+  /* Superficies */
+  --bg: #F5F6F1;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1EA;
+  --line: #DFE4DA;
+  --line-strong: #C9D1C4;
+
+  /* Texto */
+  --ink: #15201B;
+  --ink-2: #33433B;
+  --muted: #5E6E66;
+
+  /* Marca */
+  --brand: #1F7A4D;
+  --brand-600: #17633E;
+  --brand-50: #E6F4EC;
+  --accent: #FFC83D;
+  --accent-50: #FFF6DA;
+
+  /* Modalidades */
+  --don: #1F7A4D;   --don-50: #E6F4EC;   /* Donación */
+  --int: #3157C8;   --int-50: #E8EEFF;   /* Intercambio */
+  --ven: #B8460D;   --ven-50: #FFEDDF;   /* Venta */
+
+  --danger: #B42318;
+  --danger-50: #FEECEB;
+
+  /* Tipografía */
+  --f-head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  --fs-2xl: clamp(2.2rem, 1.6rem + 2.8vw, 3.6rem);
+
+  /* Espacios */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: clamp(56px, 6vw, 88px);
+
+  /* Formas y sombras */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --sh-sm: 0 1px 2px rgba(16, 28, 22, 0.06);
+  --sh-md: 0 8px 24px -10px rgba(16, 28, 22, 0.18);
+  --sh-lg: 0 24px 48px -20px rgba(16, 28, 22, 0.28);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 260ms;
+  --t-slow: 600ms;
+
+  --container: 1200px;
+  --header-h: 68px;
+  --tabbar-h: 68px;
+}

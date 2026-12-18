@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprende — ReNova</title>
+  <link rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400..800&display=swap">
+  <link rel="stylesheet" href="vendor/uicons/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages/aprende.css">
+</head>
+<body data-page="aprende">
+  <div data-component="header"></div>
+
+  <main id="main">
+    <section class="container page-hero">
+      <span class="pill"><span data-icon="leaf"></span> Educación ambiental</span>
+      <h1 style="margin-top:12px">Aprendé a darle más vida a tus cosas</h1>
+      <p class="lead">Ideas simples para gastar menos, botar menos y ayudar a otros estudiantes.</p>
+      <nav class="toc" aria-label="Secciones de esta página">
+        <a href="#ciclo"><span data-icon="refresh"></span> Vida de un cuaderno</a>
+        <a href="#erres"><span data-icon="recycle"></span> Las 5R</a>
+        <a href="#guias"><span data-icon="book-alt"></span> Guías por material</a>
+        <a href="#quiz"><span data-icon="interrogation"></span> Quiz</a>
+        <a href="#calculadora"><span data-icon="calculator"></span> Calculadora</a>
+      </nav>
+    </section>
+
+    <!-- Ciclo de vida -->
+    <section class="section--tight" id="ciclo">
+      <div class="container">
+        <div class="section-head" data-reveal><div><h2>La vida de un cuaderno</h2><p class="muted">Reutilizar alarga su vida antes de reciclarlo.</p></div></div>
+        <ol class="steps" style="--cols:4" data-stagger>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="tree"></span></div><h3>Se fabrica</h3><p>Hacer papel usa madera o papel recuperado, mucha agua y energía.</p></li>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="pencil"></span></div><h3>Lo usamos</h3><p>Un semestre después, muchas veces quedan la mitad de las hojas en blanco.</p></li>
+          <li class="step step--hi" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="hand-holding-heart"></span></div><h3>Segunda vida</h3><p>Donarlo, intercambiarlo o usar las hojas libres. Es lo que menos recursos gasta.</p></li>
+          <li class="step" data-reveal><div class="step__top"><span class="step__n"></span><span class="step__ico" data-icon="recycle"></span></div><h3>Se recicla</h3><p>Cuando ya no sirve: papel limpio y seco al contenedor, sin espirales ni grapas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5R -->
+    <section class="section--tight" id="erres">
+      <div class="container">
+        <div class="section-head" data-reveal><div><h2>Las 5R, en orden</h2><p class="muted">La primera es la que más ayuda. Reciclar es el último paso, no el primero.</p></div></div>
+        <div class="erres" id="erres-grid" data-stagger></div>
+      </div>
+    </section>
+
+    <!-- Guías -->
+    <section class="section--tight" id="guias">
+      <div class="container guides">
+        <div data-reveal><h2>Guías por material</h2><p class="muted" style="margin-top:8px">Tocá un material para ver cómo cuidarlo, reutilizarlo y desecharlo bien.</p></div>
+        <div class="accordion" id="accordion"></div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="section--tight" id="quiz">
+      <div class="container">
+        <div class="quiz panel" data-reveal>
+          <div class="quiz__head">
+            <h2><span data-icon="interrogation"></span> Quiz rápido</h2>
+            <div class="quiz__bar" aria-hidden="true"><span id="quiz-bar"></span></div>
+          </div>
+          <div class="quiz__body" id="quiz-body" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora -->
+    <section class="section--tight" id="calculadora">
+      <div class="container">
+        <div class="section-head" data-reveal><div><h2>¿Cuánto podrías evitar este semestre?</h2><p class="muted">Mové los controles según lo que tenés guardado y ya no usás.</p></div></div>
+        <div class="calc panel" data-reveal>
+          <div class="calc__in" id="calc-in"></div>
+          <div class="calc__out">
+            <p class="calc__label">Podrías evitar que se boten</p>
+            <p class="calc__big"><span id="c-kg">0</span> kg</p>
+            <ul role="list" class="calc__list">
+              <li><span data-icon="box-open"></span> <b id="c-items">0</b> materiales con segunda vida</li>
+              <li><span data-icon="leaf"></span> <b id="c-co2">0</b> kg de CO₂ evitados (aprox.)</li>
+              <li><span data-icon="piggy-bank"></span> <b id="c-money">C$ 0</b> que otros no gastarían</li>
+            </ul>
+            <a class="btn btn--accent btn--block" href="publicar.html"><span data-icon="plus"></span> Publicar mis materiales</a>
+            <p class="small" style="opacity:.8">Cálculo aproximado con fines educativos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-component="footer"></div>
+
+  <script src="js/data/seed.js"></script>
+  <script src="js/data/images.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/card.js"></script>
+  <script src="js/core/feedback.js"></script>
+  <script src="js/core/media.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/components.js"></script>
+  <script src="js/core/motion.js"></script>
+  <script src="js/pages/aprende.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* ==========================================================
+   ReNova · Índice de componentes (cada archivo tiene un solo dueño)
+   Dueño del índice: Colaborador 1 (Fundaciones)
+   ========================================================== */
+@import url("components/buttons.css");  /* C1 */
+@import url("components/header.css");   /* C1 */
+@import url("components/footer.css");   /* C1 */
+@import url("components/cards.css");    /* C3 */
+@import url("components/modal.css");    /* C5 */
+@import url("components/forms.css");    /* C5 */
+@import url("components/steps.css");    /* C6 */

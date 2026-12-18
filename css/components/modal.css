@@ -1,0 +1,34 @@
+/* ==========================================================
+   ReNova · Ventana modal y avisos (toast)
+   Dueño: Colaborador 5 (Solicitudes)
+   ========================================================== */
+.modal { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px; visibility: hidden; pointer-events: none; }
+.modal.is-open { visibility: visible; pointer-events: auto; }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(21, 32, 27, 0.5); opacity: 0; transition: opacity var(--t-med); }
+.modal.is-open .modal__backdrop { opacity: 1; }
+.modal__panel {
+  position: relative; width: min(100%, 860px); max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--sh-lg);
+  opacity: 0; transform: translateY(24px) scale(0.98);
+  transition: opacity var(--t-med), transform 420ms var(--ease);
+}
+.modal--sm .modal__panel { width: min(100%, 520px); }
+.modal.is-open .modal__panel { opacity: 1; transform: none; }
+.modal__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.modal__head h2 { font-size: var(--fs-lg); }
+.modal__body { padding: 20px; }
+.modal__close { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-size: 1rem; transition: background var(--t-fast), transform var(--t-med) var(--ease); }
+.modal__close:hover { background: var(--line); transform: rotate(90deg); }
+.modal__close--float { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--surface); box-shadow: var(--sh-sm); }
+body.is-locked { overflow: hidden; }
+@media (max-width: 640px) {
+  .modal { place-items: end center; padding: 0; }
+  .modal__panel { width: 100%; max-height: 92vh; border-radius: var(--r-lg) var(--r-lg) 0 0; transform: translateY(100%); }
+}
+
+/* Toast */
+.toast-zone { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 400; display: grid; gap: 8px; width: max-content; max-width: calc(100% - 32px); }
+@media (max-width: 960px) { .toast-zone { bottom: calc(var(--tabbar-h) + 16px); } }
+.toast { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-md); background: var(--ink); color: #fff; box-shadow: var(--sh-lg); font-weight: 600; animation: fade-up 400ms var(--ease) both; }
+.toast .fi { color: #7FD3A6; font-size: 1.2rem; }
+.toast.is-leaving { opacity: 0; transform: translateY(8px); transition: opacity 250ms, transform 250ms; }
