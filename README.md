@@ -1,5 +1,7 @@
 # ReNova
 
+**Asignatura:** Educación Ambiental · G5
+
 Plataforma estudiantil para **donar, intercambiar o vender materiales académicos** que ya no se usan. También tiene un espacio de educación ambiental y un tablero que mide cuántos materiales tuvieron una segunda vida.
 
 Proyecto de Educación Ambiental (G5) · Ingeniería de Sistemas · Universidad Americana · 2026
